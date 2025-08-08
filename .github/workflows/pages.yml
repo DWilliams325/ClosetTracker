@@ -23,12 +23,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - uses: actions/configure-pages@v5
 
-      # Build static web to ./dist, base path = /ClosetTracker/
+      # ✅ No --base-url
       - name: Build Expo Web
-        run: npx expo export --platform web --output-dir dist --base-url "/ClosetTracker/"
+        run: npx expo export --platform web --output-dir dist --non-interactive
 
-      # SPA fallback so deep links don’t 404
+      # SPA fallback so deep links don't 404
       - name: Add 404.html fallback
         run: cp dist/index.html dist/404.html
 
